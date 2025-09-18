@@ -15,7 +15,7 @@ body {
 /* Navbar */
 header {
   background: #f1786d;
-  padding: 0.5rem 0;
+  padding: 0.4rem 1rem; /* add some side padding */
 }
 
 .navbar {
@@ -23,6 +23,7 @@ header {
   display: flex;
   justify-content: center;
   align-items: center;
+  min-height: 30px; /* ensure consistent height */
 }
 
 /* Nav links (desktop default) */
@@ -54,16 +55,28 @@ header {
 }
 
 /* Hamburger icon hidden on desktop */
+/* Hamburger icon */
 .menu-icon {
   display: none;
   cursor: pointer;
   position: absolute;
   right: 1rem;
+  top: 50%;
+  transform: translateY(-50%); /* perfectly center vertically */
+  height: 100%; /* match navbar height */
+  display: flex;
+  align-items: center;
 }
 
 .menu-icon img {
-  width: 30px;
-  height: 30px;
+  height: 65%; /* relative to navbar height */
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease; /* smooth animation */
+}
+
+.menu-icon:hover img {
+  transform: scale(1.5); /* slight zoom on hover */
 }
 
 /* ---------- Mobile Styles ---------- */
