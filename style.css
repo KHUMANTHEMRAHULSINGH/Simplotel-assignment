@@ -1,3 +1,4 @@
+/* Reset */
 * {
   margin: 0;
   padding: 0;
@@ -12,27 +13,23 @@ body {
 }
 
 /* Navbar */
-/* Navbar */
 header {
   background: #f1786d;
-  padding: 0.1rem 0;
+  padding: 0.5rem 0;
 }
 
 .navbar {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative;
 }
 
+/* Nav links (desktop default) */
 .nav-links {
   list-style: none;
   display: flex;
-  flex-wrap: wrap;   /* ✅ allows items to wrap on small screens */
   gap: 2rem;
-  justify-content: center;
-  align-items: center;
-  padding: 0.5rem;
 }
 
 .nav-links li a {
@@ -49,37 +46,51 @@ header {
   transform: scale(1.05);
 }
 
-/* Menu Icon */
+/* Hide checkbox visually but keep accessible */
+#menu-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Hamburger icon hidden on desktop */
 .menu-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: none;
   cursor: pointer;
+  position: absolute;
+  right: 1rem;
 }
 
 .menu-icon img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-  transition: transform 0.3s ease, filter 0.3s ease;
+  width: 30px;
+  height: 30px;
 }
 
-.menu-icon:hover img {
-  transform: scale(1.2);
-  filter: brightness(0.8);
-}
-
-/* ✅ Responsive adjustments */
+/* ---------- Mobile Styles ---------- */
 @media (max-width: 768px) {
-  .nav-links {
-    gap: 1rem;              /* smaller gaps */
-    font-size: 0.9rem;      /* slightly smaller font */
+  .menu-icon {
+    display: block; /* show hamburger */
   }
 
-  .nav-links li a {
-    letter-spacing: 1px;    /* tighter spacing */
+  /* Stack menu vertically, hidden by default */
+  .nav-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    background: #f1786d;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  /* Show when toggled */
+  #menu-toggle:checked ~ .nav-links {
+    max-height: 500px; /* large enough to show all links */
+    padding: 1rem 0;
   }
 }
+
 
 
 /* Hero Section */
@@ -185,7 +196,7 @@ header {
   animation: fadeSlideUp 0.8s ease forwards;
 }
 
-/* ✅ Hover effect applies to BOTH hero & gallery images */
+/* Hover effect */
 .img-wrap img {
   width: 100%;
   height: 100%;
@@ -243,27 +254,4 @@ header {
 .click-text:hover {
   color: #ffe0e0;
   transform: scale(1.05);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .nav-links {
-    display: none;
-    flex-direction: column;
-    background: #f1786d;
-    position: absolute;
-    top: 60px;
-    right: 0;
-    width: 200px;
-    padding: 1rem;
-    border-radius: 0 0 8px 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-  }
-
-  .menu-icon { display: flex; }
-
-  .hero, .gallery { flex-direction: column; }
-
-  .hero-image { height: auto; }
-  .hero-image .img-wrap { height: auto; }
 }
