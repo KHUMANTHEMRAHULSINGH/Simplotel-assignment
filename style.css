@@ -80,13 +80,18 @@ header {
 }
 
 /* ---------- Mobile Styles ---------- */
+/* ---------- Mobile Styles ---------- */
 @media (max-width: 768px) {
   .menu-icon {
     display: block; /* show hamburger */
+    z-index: 1001; /* keep above nav menu */
   }
 
   /* Stack menu vertically, hidden by default */
   .nav-links {
+    position: absolute;
+    top: 100%; /* place below navbar */
+    left: 0;
     flex-direction: column;
     align-items: center;
     gap: 1rem;
@@ -95,6 +100,7 @@ header {
     max-height: 0;
     overflow: hidden;
     transition: max-height 0.3s ease;
+    z-index: 1000; /* stay below menu icon */
   }
 
   /* Show when toggled */
@@ -103,6 +109,7 @@ header {
     padding: 1rem 0;
   }
 }
+
 
 
 
